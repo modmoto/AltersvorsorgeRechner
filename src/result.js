@@ -48,6 +48,18 @@ export function resultStep(state, input, result) {
     <p class="hint">So liest du das Bild: Die Linien zeigen, wie viel Geld du bis zu einem Alter insgesamt bekommen hast.
       Kreuzt die blaue Linie die gestrichelte, hast du dein Geld wieder. Liegt Orange über Blau, wäre ein normaler ETF besser.</p>
 
+    <details>
+      <summary>Ist das Depot nicht auch ein ETF?</summary>
+      <p>Doch, meistens schon. In beiden Fällen kann derselbe ETF drinstecken. Der Unterschied ist die Verpackung:</p>
+      <ul>
+        <li><b>Altersvorsorgedepot:</b> ein spezieller Vertrag mit Zuschüssen vom Staat. Das Geld ist bis 65 gebunden, und bei der Auszahlung wird alles versteuert.</li>
+        <li><b>Normales ETF-Depot:</b> keine Zuschüsse, du kommst jederzeit ran, und nur der Gewinn wird versteuert.</li>
+      </ul>
+      <p><b>Warum 1 % gegen 0,2 % Kosten?</b> 0,2 % ist ein üblicher Preis für einen normalen ETF. 1 % ist die gesetzliche Obergrenze
+        für das Standarddepot. Wir rechnen also vorsichtig mit dem teuersten Fall. Angebote können billiger sein.
+        Trag den Wert deines Anbieters unter „Annahmen ändern“ ein.</p>
+    </details>
+
     <h3>Vergleich</h3>
     <div id="compare"></div>
 
@@ -63,7 +75,7 @@ export function resultStep(state, input, result) {
       <summary>Annahmen ändern (für Fortgeschrittene)</summary>
       <form class="fields">
         ${[['returnRate', 'Rendite beim Sparen (%)'], ['payoutReturnRate', 'Rendite in der Rente (%)'],
-          ['avdCost', 'Kosten Depot (%)'], ['etfCost', 'Kosten ETF (%)'], ['lumpShare', 'Auf einen Schlag auszahlen (%)'],
+          ['avdCost', 'Kosten Altersvorsorgedepot (% pro Jahr)'], ['etfCost', 'Kosten normaler ETF (% pro Jahr)'], ['lumpShare', 'Auf einen Schlag auszahlen (%)'],
           ['annuityFactor', 'Lebenslange Rente je 10.000 € (€)']]
           .map(([name, text]) => `<label>${text}<input name="${name}" type="number" step="0.1" value="${Number(choice[name])}"></label>`).join('')}
       </form>
