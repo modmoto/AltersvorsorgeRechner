@@ -5,6 +5,9 @@ parameters:
     type: string
   - name: envFile
     type: string
+  - name: groups
+    type: object
+    default: []
   - name: condition
     type: string
     default: succeeded()
@@ -14,6 +17,8 @@ stages:
     displayName: Deploy ${{ parameters.name }}
     condition: ${{ parameters.condition }}
     variables:
+      - ${{ each group in parameters.groups }}:
+        - group: ${{ group }}
       - name: TARGET_FOLDER
         value: /usr/local/release-compose/altersvorsorge-rechner/${{ parameters.name }}
     jobs:

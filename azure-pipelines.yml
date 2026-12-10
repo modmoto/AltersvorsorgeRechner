@@ -1,5 +1,8 @@
 name: $(Build.BuildID)
 
+trigger:
+  - main
+
 stages:
   - template: build/build-stage.yml
 

@@ -8,16 +8,13 @@ stages:
         steps:
           - task: UseNode@1
             inputs:
-              version: '24.x'
+              version: '22.x'
 
-          - script: npm ci
-            displayName: 'install'
-
-          - script: npm test
-            displayName: 'unit tests'
-
-          - script: npm run build
-            displayName: 'build'
+          - script: |
+              set -e
+              npm ci
+              npm test
+            displayName: 'install dependencies and run tests'
 
           - task: Docker@2
             displayName: 'docker build and push'
@@ -26,17 +23,17 @@ stages:
               containerRegistry: 'official-docker-modmoto'
               repository: 'modmoto/altersvorsorge-rechner'
               command: 'buildAndPush'
-              Dockerfile: '**/Dockerfile'
+              Dockerfile: 'Dockerfile'
               buildContext: '.'
               tags: |
-                $(Build.BuildID)
+                $(Build.BuildId)
                 latest
 
           - task: CopyFiles@2
             displayName: publish docker-compose and env files
             inputs:
               contents: |
-                docker-compose.yml
+                **/*docker-compose.yml
                 deploy/*.env
               targetFolder: $(Build.ArtifactStagingDirectory)
 
