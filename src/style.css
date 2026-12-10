@@ -82,6 +82,9 @@ summary { cursor: pointer; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 #faq details { border-bottom: 1px solid var(--grid); margin: 0; padding: 12px 0; }
 #faq summary { font-weight: 600; }
+#faq td { vertical-align: top; }
+#faq table th, #faq table td { padding-left: 0; }
+h4 { margin: 20px 0 6px; font-size: 1rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; padding: 0; margin: 8px 0; font-size: .85rem; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 6px; }
 .legend i { width: 18px; }

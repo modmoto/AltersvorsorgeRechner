@@ -36,6 +36,7 @@ export function simulate(input) {
   let bonusUsed = false;
   const sums = { own: 0, subsidy: 0, refund: 0 };
   const etfContributions = [];
+  let firstYear;
 
   for (let i = 0; i < years; i++) {
     const year = START_YEAR + i;
@@ -54,6 +55,7 @@ export function simulate(input) {
     sums.own += own;
     sums.subsidy += subsidy.total;
     sums.refund += refund;
+    firstYear ??= { subsidy: subsidy.total, refund };
     etfContributions.push(Math.max(0, own - refund));
   }
 
@@ -77,6 +79,7 @@ export function simulate(input) {
   let avdSum = lumpNet / deflate;
   let etfSum = 0;
   const planSums = { avd: 0, etf: 0 };
+  const gross = { avd: 0, etf: 0 };
 
   for (let i = 0; retirementAge + i < CHART_END_AGE; i++) {
     const level = (1 + inflation) ** (retirementYear + i - 2026);
@@ -88,6 +91,8 @@ export function simulate(input) {
     if (i < planYears) {
       planSums.avd += avdNet / level;
       planSums.etf += etfNet / level;
+      gross.avd += avdGross / level;
+      gross.etf += (etfPayments[i]?.gross ?? 0) / level;
     }
     series.push({ age: retirementAge + i + 1, avd: avdSum, etf: etfSum });
   }
@@ -106,10 +111,15 @@ export function simulate(input) {
       netMonthly: pensionNet / 12,
     },
     sums,
+    firstYear,
     paidReal,
     capital: { avd: capital / deflate, etf: etf.value / deflate },
     monthlyExtra: { avd: planSums.avd / planYears / 12, etf: planSums.etf / planYears / 12 },
     lumpNet: lumpNet / deflate,
+    taxRate: {
+      avd: 1 - planSums.avd / gross.avd,
+      etf: 1 - planSums.etf / gross.etf,
+    },
     series,
     breakEvenAge: ageReaching(series, paidReal),
     avdBeatsEtfAge: crossing(series),

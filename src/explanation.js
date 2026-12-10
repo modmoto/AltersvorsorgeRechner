@@ -14,7 +14,7 @@ export const explanation = `
   <li>Bis 360 € im Jahr gibt es 50 Cent pro Euro, von da bis 1.800 € noch 25 Cent pro Euro.</li>
   <li><b>Kinder:</b> 1 € pro eingezahltem Euro, höchstens 300 € pro Kind und Jahr (also schon ab 25 € im Monat voll).</li>
   <li><b>Berufseinsteiger</b> unter 25: einmalig 200 € extra.</li>
-  <li><b>Steuer:</b> Bis 1.800 € plus Zulagen kannst du absetzen. Wenn das mehr bringt als die Zulage, bekommst du den Rest vom Finanzamt zurück.</li>
+  <li><b>Steuer:</b> Bis 1.800 € plus Zulagen kannst du absetzen. Wenn das mehr bringt als die Zulage, bekommst du den Rest vom Finanzamt auf dein Konto zurück. <b>Dafür musst du eine Steuererklärung machen</b> (Anlage AV). Der Zuschuss selbst läuft über deinen Anbieter direkt ins Depot.</li>
   <li>Mehr als 150 € im Monat darfst du einzahlen (bis 6.840 € im Jahr), aber dafür gibt es nichts mehr dazu. Der Rechner bleibt deshalb bei höchstens 150 €.</li>
 </ul>
 <p>Etwas anderes ist die <b>Frühstart-Rente</b>: Für Kinder ab Jahrgang 2020 legt der Staat 10 € im Monat an. Die rechnet diese App nicht mit.</p>
@@ -34,10 +34,47 @@ export const explanation = `
 </details>
 <details>
 <summary>Wie komme ich vorher wieder dran?</summary>
+<p>Es gibt zwei Wege: <b>für dein eigenes Zuhause</b> (Förderung bleibt) oder <b>für irgendetwas anderes</b> (Förderung muss zurück).</p>
+
+<h4>Weg 1: Eigenes Zuhause</h4>
+<table>
+  <thead><tr><th>Wofür?</th><th>Erlaubt?</th></tr></thead>
+  <tbody>
+    <tr><td>Haus oder Wohnung kaufen oder bauen, in der du selbst wohnst</td><td>✅ ab 3.000 €</td></tr>
+    <tr><td>Kredit dafür abbezahlen</td><td>✅ ab 3.000 €</td></tr>
+    <tr><td>Anteile an einer Wohnungsgenossenschaft, wenn du dort wohnst</td><td>✅ ab 3.000 €</td></tr>
+    <tr><td>Barrieren abbauen (z. B. bodengleiche Dusche) oder energetisch sanieren (z. B. Dämmung, Fenster, Heizung)</td><td>✅ mit Bedingungen, siehe unten</td></tr>
+    <tr><td>Neuer Boden, Tapete, Streichen, Möbel, Küche zur Verschönerung</td><td>❌</td></tr>
+    <tr><td>Miete</td><td>❌</td></tr>
+    <tr><td>Eine Wohnung, die du vermietest, oder eine Ferienwohnung</td><td>❌</td></tr>
+  </tbody>
+</table>
+<p><b>Bedingungen beim Umbauen:</b> Ein Fachbetrieb macht die Arbeit (beim Barriere-Umbau bei größeren Projekten mit Bestätigung durch einen Sachverständigen),
+und du setzt dieselben Kosten nicht zusätzlich von der Steuer ab. <b>2027</b> musst du mindestens 6.000 € entnehmen, wenn du in den ersten 3 Jahren nach Kauf oder Bau umbaust,
+sonst 20.000 €. <b>Ab 2028</b> reichen 3.000 €.</p>
+<p><b>Außerdem:</b></p>
 <ul>
-  <li><b>Für ein selbst bewohntes Haus oder eine Wohnung</b> darfst du das Geld entnehmen, ohne die Förderung zu verlieren (es gelten besondere Regeln).</li>
-  <li><b>Für alles andere</b> auch, aber das ist eine „schädliche Verwendung“: Du musst Zulagen und Steuervorteile zurückzahlen und die Erträge versteuern.</li>
+  <li>Dein Vertrag muss die Entnahme zulassen. Frag vor dem Abschluss danach.</li>
+  <li>Du beantragst es bei der „Zentralen Stelle für Altersvermögen“, spätestens 10 Monate vor Rentenbeginn. Bis Ende 2027 müssen bei einer Teilentnahme 3.000 € im Vertrag bleiben.</li>
+  <li><b>Versteuert wird später:</b> Der Staat merkt sich den Betrag („Wohnförderkonto“), und du versteuerst ihn in der Rente wie Einkommen, ohne dass dann noch Geld fließt.
+  Heute wächst der gemerkte Betrag um 2 % pro Jahr. Ab 2028 fällt das weg, und die Steuer verteilt sich auf die ersten 5 Rentenjahre.</li>
+  <li>Ziehst du aus oder verkaufst, wird die Steuer sofort fällig, außer du steckst den Betrag fristgerecht in ein neues Zuhause oder zurück in einen Vorsorgevertrag.</li>
 </ul>
+<p>Nachlesen: <a href="https://www.gesetze-im-internet.de/estg/__92a.html" target="_blank" rel="noopener">§ 92a EStG (was erlaubt ist)</a>,
+<a href="https://www.gesetze-im-internet.de/estg/__92b.html" target="_blank" rel="noopener">§ 92b EStG (Antrag)</a>,
+<a href="https://www.recht.bund.de/bgbl/1/2026/156/VO.html" target="_blank" rel="noopener">Reformgesetz (Änderungen ab 2028)</a></p>
+
+<h4>Weg 2: Für irgendetwas anderes („schädliche Verwendung“)</h4>
+<p>Das geht auch, kostet aber:</p>
+<ol>
+  <li>Die <b>Zuschüsse</b> und deine <b>Steuervorteile</b> gehen an den Staat zurück.</li>
+  <li>Die <b>Erträge behältst du</b>, auch die, die mit den Zuschüssen erwirtschaftet wurden.</li>
+  <li>Auf den Gewinn zahlst du Steuer mit deinem persönlichen Satz.</li>
+</ol>
+<p><b>Beispiel:</b> Du hast 5.000 € eingezahlt, 4.000 € kamen vom Staat, im Topf sind 12.000 €. Die 4.000 € gehen zurück, bleiben 8.000 €.
+Davon sind 3.000 € Gewinn. Bei 35 % Steuer sind das 1.050 €. <b>Dir bleiben 6.950 €.</b></p>
+<p>Das ist also nicht dasselbe wie ein ETF: Du behältst den Gewinn aus den Zuschüssen, zahlst aber mehr Steuer und meist mehr Kosten.
+Nachlesen: <a href="https://www.gesetze-im-internet.de/estg/__93.html" target="_blank" rel="noopener">§ 93 EStG</a></p>
 </details>
 <details>
 <summary>Wann und wie wird ausgezahlt?</summary>

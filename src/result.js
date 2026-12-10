@@ -25,6 +25,19 @@ function againstEtf(result) {
     : `Ein normaler ETF brächte ${euro(-difference)} mehr im Monat.`;
 }
 
+function taxExample(result) {
+  const percent = (rate) => `${Math.round(rate * 100)} %`;
+  const row = (name, rate) => `<tr><th>${name}</th><td class="nowrap">${percent(rate)}</td><td class="nowrap">${euro(rate * 100)}</td><td class="nowrap"><b>${euro(100 - rate * 100)}</b></td></tr>`;
+  return `
+    <div class="scroll"><table>
+      <thead><tr><th>Von 100 € Auszahlung</th><th>Satz</th><th>Steuer</th><th>Dir bleiben</th></tr></thead>
+      <tbody>${row('Depot', result.taxRate.avd)}${row('Normaler ETF', result.taxRate.etf)}</tbody>
+    </table></div>
+    <p class="hint"><b>Depot:</b> Die ganze Auszahlung zählt wie Einkommen, zusätzlich zu deiner Rente. Der Satz oben ist deiner, in der Rente.
+      <b>ETF:</b> Nur der Gewinn kostet etwa 18,5 %, und 1.000 € Gewinn im Jahr sind frei. Deshalb ist der Satz auf die ganze Auszahlung kleiner.
+      Beides ist ein Durchschnitt über die Auszahlzeit.</p>`;
+}
+
 function number(title, value, note) {
   return `<div class="tile"><span>${title}</span><strong>${value}</strong><small>${note}</small></div>`;
 }
@@ -39,6 +52,20 @@ export function resultStep(state, input, result) {
       ${number('Du bekommst dazu', `+ ${euro(result.monthlyExtra.avd)}`, `Rente im Monat, im Schnitt bis ${result.planEndAge}`)}
       ${number('Deine Rente dann', euro(result.pension.netMonthly + result.monthlyExtra.avd), `statt ${euro(result.pension.netMonthly)}`)}
     </div>
+
+    <h3>Was du jetzt vom Staat bekommst</h3>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><th>Zuschuss, geht direkt ins Depot</th><td class="nowrap">${euro(result.firstYear.subsidy)}</td></tr>
+        <tr><th>Zurück auf dein Konto, <b>nur mit Steuererklärung</b></th><td class="nowrap">${euro(result.firstYear.refund)}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Beträge für das erste Jahr (2027). ${result.firstYear.refund > 0
+      ? 'Für die Rückzahlung gibst du deine Einzahlungen in der Steuererklärung an (Anlage AV). Ohne Erklärung bekommst du nur den Zuschuss, und das Depot lohnt sich weniger.'
+      : 'Bei dir bringt die Steuererklärung dafür nichts extra, der Zuschuss ist schon höher als die Steuerersparnis.'}</p>
+
+    <h3>Wie viel Steuer geht ab?</h3>
+    ${taxExample(result)}
 
     <h3>Wie alt wirst du?</h3>
     <label class="slider"><output id="age-label"></output>
