@@ -3,7 +3,7 @@ import { explanation } from './explanation.js';
 import { simulate } from './model.js';
 import { drawResult, resultStep, updateTotals } from './result.js';
 import { load, MAX_SAVED, save, toInput } from './state.js';
-import { aboutStep, payoutStep, pensionStep, savingStep, titles } from './steps.js';
+import { aboutStep, missingAnswer, payoutStep, pensionStep, savingStep, titles } from './steps.js';
 
 const state = load();
 const container = document.querySelector('#step');
@@ -14,6 +14,7 @@ const faq = document.querySelector('#faq');
 faq.innerHTML = explanation;
 
 let current;
+let showMissing = false;
 
 const compute = (choice = state.choice) => {
   const input = toInput(state.person, choice);
@@ -37,14 +38,16 @@ function draw() {
 function render() {
   current = compute();
   const { input, result } = current;
-  if (result.error) state.step = 0;
+  const missing = missingAnswer(state);
+  if (result.error || missing) state.step = 0;
+  const problem = result.error ?? (showMissing ? missing : null);
   save(state);
 
   progress.innerHTML = titles.map((title, i) => `<li ${i === state.step ? 'aria-current="step"' : ''}>
     <button type="button" data-step="${i}"><b>${i + 1}</b><span>${title}</span></button></li>`).join('');
   const open = [...container.querySelectorAll('details')].map((d) => d.open);
   const views = [
-    () => aboutStep(state) + (result.error ? `<p class="error">${result.error}</p>` : ''),
+    () => aboutStep(state) + (problem ? `<p class="error" role="alert">${problem}</p>` : ''),
     () => pensionStep(state, result),
     () => savingStep(state, input),
     () => payoutStep(state),
@@ -72,14 +75,17 @@ function assign(name, value) {
   else state.choice[name] = name === 'payoutMode' ? value : Number(value);
 }
 
-back.addEventListener('click', () => go(state.step - 1));
-next.addEventListener('click', () => {
-  if (!compute().result.error) go(state.step + 1);
+function goIfComplete(step) {
+  showMissing = true;
+  if (!missingAnswer(state) && !compute().result.error) go(step);
   else render();
-});
+}
+
+back.addEventListener('click', () => go(state.step - 1));
+next.addEventListener('click', () => goIfComplete(state.step + 1));
 progress.addEventListener('click', (event) => {
   const button = event.target.closest('[data-step]');
-  if (button && !compute().result.error) go(Number(button.dataset.step));
+  if (button) goIfComplete(Number(button.dataset.step));
 });
 
 container.addEventListener('submit', (event) => event.preventDefault());
@@ -91,6 +97,7 @@ container.addEventListener('input', (event) => {
   const output = event.target.closest('label')?.querySelector('output');
   if (name === 'monthly') output.textContent = `${value} € im Monat`;
   if (name === 'retirementAge') output.textContent = `mit ${value}`;
+  if (name === 'hasChildren') container.querySelector('#children-field').hidden = value !== 'yes';
   if (name === 'liveUntil') updateTotals(container, current.result, Number(value));
 });
 

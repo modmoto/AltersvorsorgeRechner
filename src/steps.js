@@ -14,26 +14,35 @@ function card(name, value, selected, title, text) {
 
 export const titles = ['Über dich', 'Deine Rente', 'Einzahlen', 'Auszahlen', 'Ergebnis'];
 
+export function missingAnswer({ person }) {
+  const year = Number(person.careerStartYear);
+  if (!(year >= Number(person.birthYear) + 14 && year <= 2054)) return 'Bitte gib an, in welchem Jahr du angefangen hast zu arbeiten.';
+  if (!person.hasChildren) return 'Bitte wähle aus, ob du Kinder hast.';
+  if (person.hasChildren === 'yes' && !/\d{4}/.test(person.children)) return 'Bitte gib die Geburtsjahre deiner Kinder an.';
+  return null;
+}
+
 export function aboutStep({ person }) {
+  const selected = (value, expected) => (value === expected ? 'selected' : '');
   return `
     <h2>Erzähl kurz von dir</h2>
-    <p>Mehr als zwei Angaben brauchst du nicht.</p>
     <form class="fields">
       ${field('In welchem Jahr bist du geboren?', 'birthYear', person.birthYear, 'type="number" min="1958" max="2009"')}
       ${field('Was bekommst du netto im Monat? (€)', 'netMonthly', person.netMonthly, 'type="number" min="500" max="15000" step="50"')}
-    </form>
-    <details>
-      <summary>Berufsstart, Kinder, verheiratet? (kann man überspringen)</summary>
-      <form class="fields">
-        ${field('Geburtsjahre deiner Kinder', 'children', person.children, 'type="text" inputmode="numeric" placeholder="z. B. 2019, 2023"')}
-        <label>Steuer<select name="married">
-          <option value="false">Allein oder beide verdienen</option>
-          <option value="true" ${person.married === 'true' ? 'selected' : ''}>Verheiratet, nur ich verdiene</option>
-        </select></label>
-        ${field('In welchem Jahr hast du angefangen zu arbeiten?', 'careerStartYear', person.careerStartYear,
-          `type="number" min="1973" max="2054" placeholder="${Number(person.birthYear) + 22}"`)}
-      </form>
-    </details>`;
+      ${field('In welchem Jahr hast du angefangen zu arbeiten?', 'careerStartYear', person.careerStartYear,
+        `type="number" required min="1973" max="2054" placeholder="z. B. ${Number(person.birthYear) + 22}"`)}
+      <label>Hast du Kinder?<select name="hasChildren" required>
+        <option value="" disabled ${selected(person.hasChildren, '')}>Bitte wählen</option>
+        <option value="no" ${selected(person.hasChildren, 'no')}>Nein</option>
+        <option value="yes" ${selected(person.hasChildren, 'yes')}>Ja</option>
+      </select></label>
+      <label id="children-field" ${person.hasChildren === 'yes' ? '' : 'hidden'}>Geburtsjahre deiner Kinder
+        <input name="children" type="text" inputmode="numeric" placeholder="z. B. 2019, 2023" value="${String(person.children).replace(/"/g, '&quot;')}"></label>
+      <label>Steuer<select name="married">
+        <option value="false">Allein oder beide verdienen</option>
+        <option value="true" ${selected(person.married, 'true')}>Verheiratet, nur ich verdiene</option>
+      </select></label>
+    </form>`;
 }
 
 export function pensionStep({ person }, result) {

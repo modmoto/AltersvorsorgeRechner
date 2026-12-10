@@ -21,6 +21,7 @@ const defaults = () => ({
     birthYear: 1990,
     netMonthly: 2800,
     careerStartYear: '',
+    hasChildren: '',
     married: 'false',
     children: '',
     childUntilAge: 18,
@@ -64,7 +65,7 @@ export function toInput(person, choice) {
     careerStartAge: within(
       person.careerStartYear ? Number(person.careerStartYear) - Number(person.birthYear) : 22, 15, 45),
     married: person.married === 'true',
-    childBirthYears: String(person.children).split(/\D+/).map(Number)
+    childBirthYears: String(person.hasChildren === 'yes' ? person.children : '').split(/\D+/).map(Number)
       .filter((year) => year >= 1995 && year <= 2060),
     childUntilAge: within(person.childUntilAge, 18, 25),
     inflation: within(person.inflation, 0, 8) / 100,
