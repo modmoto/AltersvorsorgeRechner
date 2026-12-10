@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --text: #191919;
+  --muted: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --accent: #257de0;
+  --depot: #257de0;
+  --etf: #f47230;
+  --variant-1: #257de0;
+  --variant-2: #f47230;
+  --variant-3: #00b894;
+  --variant-4: #6a4ce2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --text: #efefef;
+    --muted: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --accent: #338ced;
+    --depot: #338ced;
+    --etf: #e76624;
+    --variant-1: #338ced;
+    --variant-2: #e76624;
+    --variant-3: #00a888;
+    --variant-4: #9887ef;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 960px; margin: 0 auto; padding: 16px; }
+h1 { margin: 0; font-size: 1.6rem; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; }
+h3 { margin: 16px 0 8px; font-size: 1rem; }
+header p { margin: 4px 0 0; color: var(--muted); }
+a { color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--grid); border-radius: 12px; padding: 16px; margin-bottom: 16px; min-width: 0; }
+.variant { border-top-width: 4px; }
+.section-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.section-head h2, .section-head h3 { margin: 0; }
+#variants { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); margin-bottom: 16px; }
+#variants .card { margin: 0; }
+.fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); align-items: end; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+label output { color: var(--text); font-size: 1.1rem; font-weight: 600; }
+input, select, button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 6px 8px; width: 100%; min-width: 0; }
+input[type=range] { padding: 0; border: 0; accent-color: var(--accent); }
+button { width: auto; cursor: pointer; }
+button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.presets, .toggle { display: flex; gap: 6px; margin: 6px 0 12px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; margin-bottom: 8px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.tile { display: flex; flex-direction: column; border: 1px solid var(--grid); border-radius: 8px; padding: 10px; }
+.tile span, .tile small { color: var(--muted); font-size: .85rem; }
+.tile strong { font-size: 1.5rem; }
+.verdict { margin-top: 0; font-size: 1.05rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; padding: 0; margin: 8px 0; font-size: .85rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; }
+.plot { position: relative; width: 100%; overflow: hidden; }
+svg { display: block; touch-action: pan-y; }
+svg text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.grid { stroke: var(--grid); }
+.axis, .cursor { stroke: var(--axis); }
+.tooltip { position: absolute; top: 12px; background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: .85rem; pointer-events: none; white-space: nowrap; }
+.tooltip i, th i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.scroll { overflow-x: auto; margin-top: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--grid); padding: 6px 8px; text-align: right; }
+th:first-child { text-align: left; font-weight: 400; color: var(--muted); }
+#explain table th, #explain table td { text-align: left; }

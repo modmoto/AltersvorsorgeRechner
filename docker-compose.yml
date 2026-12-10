@@ -1,0 +1,12 @@
+services:
+  altersvorsorge-rechner:
+    image: modmoto/altersvorsorge-rechner:${TAG}
+    container_name: altersvorsorge-rechner-${CONTAINER_SUFFIX}
+    restart: unless-stopped
+    expose:
+      - 80
+
+networks:
+  default:
+    name: caddy
+    external: true

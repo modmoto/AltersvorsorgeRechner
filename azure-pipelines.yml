@@ -1,0 +1,18 @@
+name: $(Build.BuildID)
+
+stages:
+  - template: build/build-stage.yml
+
+  - template: deploy/deploy-stage.yml
+    parameters:
+      name: Test
+      environment: altersvorsorge-rechner-test
+      envFile: test.env
+      condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+
+  - template: deploy/deploy-stage.yml
+    parameters:
+      name: Prod
+      environment: altersvorsorge-rechner-prod
+      envFile: prod.env
+      condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
