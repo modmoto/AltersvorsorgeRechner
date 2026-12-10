@@ -112,6 +112,7 @@ export function simulate(input) {
     },
     sums,
     firstYear,
+    monthlyGross: { avd: gross.avd / planYears / 12, etf: gross.etf / planYears / 12 },
     paidReal,
     capital: { avd: capital / deflate, etf: etf.value / deflate },
     monthlyExtra: { avd: planSums.avd / planYears / 12, etf: planSums.etf / planYears / 12 },

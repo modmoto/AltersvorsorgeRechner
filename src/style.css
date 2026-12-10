@@ -101,4 +101,5 @@ th, td { border-bottom: 1px solid var(--grid); padding: 6px 8px; text-align: rig
 th:first-child { text-align: left; font-weight: 400; color: var(--muted); }
 #faq table th, #faq table td { text-align: left; }
 .nowrap { white-space: nowrap; }
+table.plain td, table.plain th { text-align: left; vertical-align: top; padding-left: 0; font-size: .85rem; }
 #compare th, #compare td { padding: 6px 4px; }

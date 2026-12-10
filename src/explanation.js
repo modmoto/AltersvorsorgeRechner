@@ -86,10 +86,18 @@ Nachlesen: <a href="https://www.gesetze-im-internet.de/estg/__93.html" target="_
 </ul>
 </details>
 <details>
+<summary>Ist das Depot nicht auch ein ETF?</summary>
+<p>Meistens schon. Der Unterschied ist die Verpackung: Das <b>Altersvorsorgedepot</b> bekommt Zuschüsse, ist bis 65 gebunden, und bei der
+Auszahlung wird alles versteuert. Ein <b>normales ETF-Depot</b> hat keine Zuschüsse, du kommst jederzeit ran, und nur der Gewinn wird versteuert.</p>
+<p><b>Kosten:</b> Wir rechnen mit 1 % beim Altersvorsorgedepot (gesetzliche Obergrenze beim Standarddepot, also vorsichtig) und 0,2 % beim
+normalen ETF (üblicher Preis). Den Wert deines Anbieters kannst du beim Ergebnis unter „Annahmen ändern“ eintragen.</p>
+</details>
+<details>
 <summary>Muss ich Steuern zahlen?</summary>
-<p>Beim Sparen nicht. Im Alter wird die Auszahlung <b>komplett mit deinem persönlichen Steuersatz</b> versteuert.
-Der ist in der Rente meist niedriger als im Beruf. Beim normalen ETF ist es umgekehrt: Du zahlst aus dem Netto ein,
-versteuerst später aber nur den Gewinn (rund 18,5 % bei Aktien-ETFs, über dem Freibetrag von 1.000 € im Jahr).</p>
+<p><b>Beim Depot</b> verschiebt der Staat die Steuer: Beim Sparen zahlst du nichts, in der Rente wird dafür die <b>ganze Auszahlung</b>
+wie ein zusätzliches Gehalt versteuert, auch deine Einzahlungen und der Zuschuss. Du gibst das in der Steuererklärung an.</p>
+<p><b>Beim normalen ETF</b> zahlst du aus deinem Netto ein. Später versteuerst du <b>nur den Gewinn</b>, und das macht die Bank automatisch.
+Beispiel: Du verkaufst für 100 €, davon sind 40 € Einzahlung und 60 € Gewinn. Steuer fällt nur auf die 60 € an: etwa 11 €.</p>
 </details>
 <details>
 <summary>Kann ich es vererben?</summary>

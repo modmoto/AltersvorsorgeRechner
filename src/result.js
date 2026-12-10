@@ -26,16 +26,28 @@ function againstEtf(result) {
 }
 
 function taxExample(result) {
-  const percent = (rate) => `${Math.round(rate * 100)} %`;
-  const row = (name, rate) => `<tr><th>${name}</th><td class="nowrap">${percent(rate)}</td><td class="nowrap">${euro(rate * 100)}</td><td class="nowrap"><b>${euro(100 - rate * 100)}</b></td></tr>`;
+  const percent = `${Math.round(result.taxRate.avd * 100)} %`;
+  const amounts = (key) => {
+    const gross = Math.round(result.monthlyGross[key]);
+    const net = Math.round(result.monthlyExtra[key]);
+    return [euro(gross), `− ${euro(gross - net)}`, `<b>${euro(net)}</b>`];
+  };
+  const depot = amounts('avd');
+  const etf = amounts('etf');
+  const row = (title, left, right) => `<tr><th>${title}</th><td>${left}</td><td>${right}</td></tr>`;
+  const head = '<thead><tr><th></th><th>Depot</th><th>Normaler ETF</th></tr></thead>';
   return `
+    <p>Pro Monat. Dein Steuersatz auf das Depot: rund ${percent}.</p>
     <div class="scroll"><table>
-      <thead><tr><th>Von 100 € Auszahlung</th><th>Satz</th><th>Steuer</th><th>Dir bleiben</th></tr></thead>
-      <tbody>${row('Depot', result.taxRate.avd)}${row('Normaler ETF', result.taxRate.etf)}</tbody>
+      ${head}
+      <tbody>
+        ${row('Ausgezahlt', depot[0], etf[0])}
+        ${row('Steuer', depot[1], etf[1])}
+        ${row('Bleibt dir', depot[2], etf[2])}
+      </tbody>
     </table></div>
-    <p class="hint"><b>Depot:</b> Die ganze Auszahlung zählt wie Einkommen, zusätzlich zu deiner Rente. Der Satz oben ist deiner, in der Rente.
-      <b>ETF:</b> Nur der Gewinn kostet etwa 18,5 %, und 1.000 € Gewinn im Jahr sind frei. Deshalb ist der Satz auf die ganze Auszahlung kleiner.
-      Beides ist ein Durchschnitt über die Auszahlzeit.</p>`;
+    <p class="hint">Durchschnitt über die Auszahlzeit, in heutigem Geld. Beim Depot zahlt der Anbieter alles aus, das Finanzamt holt sich die Steuer später.
+      Leg also etwas dafür zurück.</p>`;
 }
 
 function number(title, value, note) {
@@ -53,39 +65,12 @@ export function resultStep(state, input, result) {
       ${number('Deine Rente dann', euro(result.pension.netMonthly + result.monthlyExtra.avd), `statt ${euro(result.pension.netMonthly)}`)}
     </div>
 
-    <h3>Was du jetzt vom Staat bekommst</h3>
-    <div class="scroll"><table>
-      <tbody>
-        <tr><th>Zuschuss, geht direkt ins Depot</th><td class="nowrap">${euro(result.firstYear.subsidy)}</td></tr>
-        <tr><th>Zurück auf dein Konto, <b>nur mit Steuererklärung</b></th><td class="nowrap">${euro(result.firstYear.refund)}</td></tr>
-      </tbody>
-    </table></div>
-    <p class="hint">Beträge für das erste Jahr (2027). ${result.firstYear.refund > 0
-      ? 'Für die Rückzahlung gibst du deine Einzahlungen in der Steuererklärung an (Anlage AV). Ohne Erklärung bekommst du nur den Zuschuss, und das Depot lohnt sich weniger.'
-      : 'Bei dir bringt die Steuererklärung dafür nichts extra, der Zuschuss ist schon höher als die Steuerersparnis.'}</p>
-
-    <h3>Wie viel Steuer geht ab?</h3>
-    ${taxExample(result)}
-
     <h3>Wie alt wirst du?</h3>
     <label class="slider"><output id="age-label"></output>
       <input name="liveUntil" type="range" min="${input.retirementAge + 1}" max="100" step="1" value="${Number(state.liveUntil)}"></label>
     <div id="totals" aria-live="polite"></div>
     <div id="chart"></div>
-    <p class="hint">So liest du das Bild: Die Linien zeigen, wie viel Geld du bis zu einem Alter insgesamt bekommen hast.
-      Kreuzt die blaue Linie die gestrichelte, hast du dein Geld wieder. Liegt Orange über Blau, wäre ein normaler ETF besser.</p>
-
-    <details>
-      <summary>Ist das Depot nicht auch ein ETF?</summary>
-      <p>Doch, meistens schon. In beiden Fällen kann derselbe ETF drinstecken. Der Unterschied ist die Verpackung:</p>
-      <ul>
-        <li><b>Altersvorsorgedepot:</b> ein spezieller Vertrag mit Zuschüssen vom Staat. Das Geld ist bis 65 gebunden, und bei der Auszahlung wird alles versteuert.</li>
-        <li><b>Normales ETF-Depot:</b> keine Zuschüsse, du kommst jederzeit ran, und nur der Gewinn wird versteuert.</li>
-      </ul>
-      <p><b>Warum 1 % gegen 0,2 % Kosten?</b> 0,2 % ist ein üblicher Preis für einen normalen ETF. 1 % ist die gesetzliche Obergrenze
-        für das Standarddepot. Wir rechnen also vorsichtig mit dem teuersten Fall. Angebote können billiger sein.
-        Trag den Wert deines Anbieters unter „Annahmen ändern“ ein.</p>
-    </details>
+    <p class="hint">Kreuzt eine Linie die gestrichelte, hast du dein eigenes Geld wieder.</p>
 
     <h3>Vergleich</h3>
     <div id="compare"></div>
@@ -97,6 +82,24 @@ export function resultStep(state, input, result) {
     <p class="hint">${state.saved.length
       ? 'Du vergleichst deine gemerkten Auswahlen. Ändere etwas mit „Zurück“ und merk dir die nächste.'
       : 'Oben siehst du 10, 30 und 150 €. Merk dir eine Auswahl, um eigene zu vergleichen.'}</p>
+
+    <details>
+      <summary>Was du vom Staat bekommst</summary>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><th>Zuschuss, geht direkt ins Depot</th><td class="nowrap">${euro(result.firstYear.subsidy)}</td></tr>
+        <tr><th>Zurück auf dein Konto, <b>nur mit Steuererklärung</b></th><td class="nowrap">${euro(result.firstYear.refund)}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Beträge für das erste Jahr (2027). ${result.firstYear.refund > 0
+      ? 'Für die Rückzahlung gibst du deine Einzahlungen in der Steuererklärung an (Anlage AV). Ohne Erklärung bekommst du nur den Zuschuss, und das Depot lohnt sich weniger.'
+      : 'Bei dir bringt die Steuererklärung dafür nichts extra, der Zuschuss ist schon höher als die Steuerersparnis.'}</p>
+    </details>
+
+    <details>
+      <summary>Deine Steuern in der Rente</summary>
+      ${taxExample(result)}
+    </details>
 
     <details>
       <summary>Annahmen ändern (für Fortgeschrittene)</summary>
@@ -115,12 +118,12 @@ export function updateTotals(container, result, age) {
   container.querySelector('#age-label').textContent = `${age} Jahre`;
   const own = result.paidReal;
   const difference = point.avd - point.etf;
+  const verdict = Math.abs(difference) < 500
+    ? 'etwa gleich viel'
+    : difference > 0 ? `${euro(difference)} weniger` : `${euro(-difference)} mehr`;
   container.querySelector('#totals').innerHTML = `
-    <div class="tiles">
-      ${number('Selbst eingezahlt', euro(own), 'in heutigem Geld')}
-      ${number('Aus dem Depot bekommen', euro(point.avd), point.avd >= own ? `${euro(point.avd - own)} Plus` : `${euro(own - point.avd)} fehlen noch`)}
-      ${number('Mit normalem ETF', euro(point.etf), Math.abs(difference) < 500 ? 'fast gleich' : difference > 0 ? `Depot ist ${euro(difference)} besser` : `ETF ist ${euro(-difference)} besser`)}
-    </div>`;
+    <p>Bis dahin hast du <b>${euro(point.avd)}</b> aus dem Depot bekommen und selbst ${euro(own)} eingezahlt.
+      Mit einem normalen ETF wäre es ${verdict}.</p>`;
 }
 
 export function drawResult(container, result, comparisons) {
