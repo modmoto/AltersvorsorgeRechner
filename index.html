@@ -4,42 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Altersvorsorge-Rechner 2027</title>
-  <meta name="description" content="Was bringt das Altersvorsorgedepot ab 2027? Rente, Förderung und ETF-Vergleich.">
+  <meta name="description" content="In vier Schritten: Lohnt sich das Altersvorsorgedepot ab 2027 für dich?">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
 </head>
 <body>
-  <header>
-    <h1>Altersvorsorge-Rechner 2027</h1>
-    <p>Was bringt dir das neue Altersvorsorgedepot – und ab welchem Alter lohnt es sich?</p>
-  </header>
   <main>
-    <section class="card">
-      <h2>Über dich</h2>
-      <form id="person" class="fields">
-        <label>Geburtsjahr<input name="birthYear" type="number" min="1958" max="2009" step="1"></label>
-        <label>Netto-Gehalt pro Monat (€)<input name="netMonthly" type="number" min="500" max="15000" step="50"></label>
-        <label>Berufsstart mit Alter<input name="careerStartAge" type="number" min="15" max="45"></label>
-        <label>Steuer<select name="married">
-          <option value="false">Einzeln veranlagt</option>
-          <option value="true">Verheiratet, Partner ohne Einkommen</option>
-        </select></label>
-        <label>Geburtsjahre der Kinder<input name="children" type="text" inputmode="numeric" placeholder="z. B. 2019, 2023"></label>
-        <label>Kindergeld bis Alter<input name="childUntilAge" type="number" min="18" max="25"></label>
-        <label>Inflation pro Jahr (%)<input name="inflation" type="number" min="0" max="8" step="0.1"></label>
-      </form>
-    </section>
-
-    <section>
-      <div class="section-head">
-        <h2>Deine Varianten</h2>
-        <button id="add" type="button">+ Variante</button>
-      </div>
-      <div id="variants"></div>
-    </section>
-
-    <div id="results" aria-live="polite"></div>
-
-    <article id="explain" class="card"></article>
+    <header>
+      <h1>Lohnt sich die neue Altersvorsorge für dich?</h1>
+      <ol id="progress"></ol>
+    </header>
+    <div id="step"></div>
+    <nav id="nav">
+      <button type="button" id="back">Zurück</button>
+      <button type="button" id="next" class="primary">Weiter</button>
+    </nav>
+    <section id="faq"></section>
   </main>
   <script type="module" src="/src/main.js"></script>
 </body>

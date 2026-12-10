@@ -1,9 +1,7 @@
 export const explanation = `
-<h2>So funktioniert das Ganze</h2>
-<p>Ab dem 1. Januar 2027 gibt es einen neuen, staatlich geförderten Spartopf für die Rente – den Nachfolger der Riester-Rente.
-Du zahlst ein, der Staat legt etwas drauf, das Geld wird angelegt (z. B. in ETFs), und im Alter bekommst du es zurück.</p>
-
-<h3>Wie viel gibt der Staat dazu?</h3>
+<h2>Noch Fragen?</h2>
+<details>
+<summary>Wie viel gibt der Staat dazu?</summary>
 <table>
   <thead><tr><th>Du zahlst pro Monat</th><th>pro Jahr</th><th>Staat zahlt dazu</th></tr></thead>
   <tbody>
@@ -20,48 +18,56 @@ Du zahlst ein, der Staat legt etwas drauf, das Geld wird angelegt (z. B. in ETFs
   <li>Mehr als 150 € im Monat darfst du einzahlen (bis 6.840 € im Jahr), aber dafür gibt es nichts mehr dazu. Der Rechner bleibt deshalb bei höchstens 150 €.</li>
 </ul>
 <p>Etwas anderes ist die <b>Frühstart-Rente</b>: Für Kinder ab Jahrgang 2020 legt der Staat 10 € im Monat an. Die rechnet diese App nicht mit.</p>
-
-<h3>Welche Varianten gibt es?</h3>
+</details>
+<details>
+<summary>Welche Varianten gibt es?</summary>
 <ul>
   <li><b>Standarddepot:</b> die einfache Version, zwei vorgegebene Fonds, Kosten höchstens 1,0 % pro Jahr. Kurz vor der Rente wird in Sichereres umgeschichtet.</li>
   <li><b>Altersvorsorgedepot:</b> du kannst Fonds und ETFs selbst auswählen, keine Garantie.</li>
   <li><b>Garantieprodukt:</b> am Ende sind mindestens 80 % oder 100 % der Einzahlungen und Zulagen sicher. Dafür meist weniger Rendite.</li>
 </ul>
-
-<h3>Ist das Geld dann erstmal weg?</h3>
+</details>
+<details>
+<summary>Ist das Geld dann erstmal weg?</summary>
 <p>Es gehört dir, ist aber bis zur Rente weggeschlossen. Du kannst jederzeit <b>aufhören einzuzahlen</b> (Vertrag ruht) oder
 <b>den Anbieter wechseln</b> (3 Monate Kündigungsfrist, nach 5 Jahren kostenlos, vorher höchstens 150 €).</p>
-
-<h3>Wie komme ich vorher wieder dran?</h3>
+</details>
+<details>
+<summary>Wie komme ich vorher wieder dran?</summary>
 <ul>
   <li><b>Für ein selbst bewohntes Haus oder eine Wohnung</b> darfst du das Geld entnehmen, ohne die Förderung zu verlieren (es gelten besondere Regeln).</li>
   <li><b>Für alles andere</b> auch, aber das ist eine „schädliche Verwendung“: Du musst Zulagen und Steuervorteile zurückzahlen und die Erträge versteuern.</li>
 </ul>
-
-<h3>Wann und wie wird ausgezahlt?</h3>
+</details>
+<details>
+<summary>Wann und wie wird ausgezahlt?</summary>
 <ul>
   <li>Beginn zwischen <b>65 und 70</b> (früher nur, wenn deine gesetzliche Rente früher beginnt).</li>
   <li>Entweder als <b>lebenslange Rente</b> (kommt, solange du lebst) oder als <b>Auszahlplan</b>, der frühestens mit 85 endet. Danach kommt nichts mehr.</li>
   <li>Bis zu <b>30 %</b> darfst du dir zu Beginn auf einen Schlag auszahlen lassen.</li>
   <li>Sehr kleine Renten können als Einmalbetrag ausgezahlt werden.</li>
 </ul>
-
-<h3>Muss ich Steuern zahlen?</h3>
+</details>
+<details>
+<summary>Muss ich Steuern zahlen?</summary>
 <p>Beim Sparen nicht. Im Alter wird die Auszahlung <b>komplett mit deinem persönlichen Steuersatz</b> versteuert.
 Der ist in der Rente meist niedriger als im Beruf. Beim normalen ETF ist es umgekehrt: Du zahlst aus dem Netto ein,
 versteuerst später aber nur den Gewinn (rund 18,5 % bei Aktien-ETFs, über dem Freibetrag von 1.000 € im Jahr).</p>
-
-<h3>Kann ich es vererben?</h3>
+</details>
+<details>
+<summary>Kann ich es vererben?</summary>
 <ul>
   <li><b>An deine Ehefrau oder deinen Ehemann:</b> auf einen eigenen Vorsorgevertrag übertragen – Förderung bleibt erhalten.</li>
   <li><b>An andere Erben:</b> ja, aber Zulagen und Steuervorteile müssen zurückgezahlt werden.</li>
   <li><b>Lebenslange Rente:</b> nach dem Tod ist das Geld weg, außer du hast eine Rentengarantiezeit (10 oder 20 Jahre) vereinbart.</li>
 </ul>
-
-<h3>Was ist mit meinem Riester-Vertrag?</h3>
+</details>
+<details>
+<summary>Was ist mit meinem Riester-Vertrag?</summary>
 <p>Er läuft weiter. Du kannst freiwillig wechseln. Neue Verträge nach altem Muster gibt es ab 2027 nicht mehr.</p>
-
-<h3>So rechnet diese App</h3>
+</details>
+<details>
+<summary>So rechnet diese App</summary>
 <ul>
   <li>Alle Beträge sind in <b>heutiger Kaufkraft</b>.</li>
   <li>Gesetzliche Rente: aus dem Netto wird das Brutto geschätzt, daraus Rentenpunkte (Gehalt bleibt im Verhältnis zum Durchschnitt gleich). Kranken- und Pflegeversicherung der Rentner und Steuern sind abgezogen.</li>
@@ -71,8 +77,9 @@ versteuerst später aber nur den Gewinn (rund 18,5 % bei Aktien-ETFs, über dem 
   <li>Der Rentenfaktor (Monatsrente je 10.000 € Kapital) hängt vom Anbieter ab und ist eine Annahme.</li>
 </ul>
 <p><b>Das ist eine grobe Schätzung und keine Beratung.</b> Rendite, Gesetze und Steuern können sich ändern.</p>
-
-<h3>Offizielle Quellen</h3>
+</details>
+<details>
+<summary>Offizielle Quellen</summary>
 <ul>
   <li><a href="https://www.bundesregierung.de/breg-de/aktuelles/reform-private-altersvorsorge-2400072" target="_blank" rel="noopener">Bundesregierung: Fragen und Antworten</a></li>
   <li><a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener">Bundesfinanzministerium: Fragen und Antworten zur Reform</a></li>
@@ -80,4 +87,5 @@ versteuerst später aber nur den Gewinn (rund 18,5 % bei Aktien-ETFs, über dem 
   <li><a href="https://www.recht.bund.de/bgbl/1/2026/156/VO.html" target="_blank" rel="noopener">Bundesgesetzblatt 2026 I Nr. 156: der Gesetzestext</a></li>
   <li><a href="https://www.gesetze-im-internet.de/altzertg/__1.html" target="_blank" rel="noopener">Altersvorsorgeverträge-Zertifizierungsgesetz § 1</a></li>
 </ul>
+</details>
 `;
